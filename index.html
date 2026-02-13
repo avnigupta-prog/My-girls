@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --dark-pink: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: var(--primary-pink);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--dark-pink);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff0054;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #message {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            font-weight: bold;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="content">
+            <h1>I loveee you the mosttt! 💖</h1>
+            <p>You are the sparkle in my eyes and the beat in my heart.</p>
+            <h3>Will you be my Valentine?</h3>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="handleYes()">Yes! 😍</button>
+                <button id="noBtn" onclick="handleNo()">No 😢</button>
+            </div>
+        </div>
+        <div id="message">yayayayay you made my day! 🎉🌹</div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const content = document.getElementById('content');
+        const message = document.getElementById('message');
+
+        const noTexts = [
+            "Think again? 🤔",
+            "I am crying... 😭",
+            "You are making me angry! 😡",
+            "I'm done. 😤 (Unclickable)"
+        ];
+
+        function handleNo() {
+            if (noClickCount < noTexts.length) {
+                noBtn.innerText = noTexts[noClickCount];
+                
+                // Increase Yes button size each time No is clicked
+                let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = (currentSize + 10) + 'px';
+                yesBtn.style.padding = (currentSize + 5) + 'px ' + (currentSize * 2) + 'px';
+
+                noClickCount++;
+
+                if (noClickCount === noTexts.length) {
+                    noBtn.style.pointerEvents = "none"; // Make unclickable
+                    noBtn.style.opacity = "0.5";
+                }
+            }
+        }
+
+        function handleYes() {
+            content.style.display = "none";
+            message.style.display = "block";
+            createBurst();
+        }
+
+        // Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function createBurst() {
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
